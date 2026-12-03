@@ -17,10 +17,10 @@ jobs:
 
       - name: 2. Create Admin Account
         run: |
-          $Password = ConvertTo-SecureString "Sina1234" -AsPlainText -Force
-          New-LocalUser -Name "Sina" -Password $Password -PasswordNeverExpires -ErrorAction SilentlyContinue
-          Add-LocalGroupMember -Group "Administrators" -Member "NvDAdmin" -ErrorAction SilentlyContinue
-          net user runneradmin Sina1234
+          $Password = ConvertTo-SecureString "SinaZNG1234" -AsPlainText -Force
+          New-LocalUser -Name "AdminSina" -Password $Password -PasswordNeverExpires -ErrorAction SilentlyContinue
+          Add-LocalGroupMember -Group "Administrators" -Member "AdminSina" -ErrorAction SilentlyContinue
+          net user runneradmin SinaZNG1234
 
       - name: 3. Install & Connect Tailscale VPN
         env:
@@ -43,8 +43,8 @@ jobs:
           Write-Host "==================================================" -ForegroundColor Green
           Write-Host "  >>> RDP SERVER IS READY! <<<" -ForegroundColor Cyan
           Write-Host "  Tailscale IP : $ts_ip" -ForegroundColor Yellow
-          Write-Host "  Username     : sina)" -ForegroundColor Yellow
-          Write-Host "  Password     : Sina1234" -ForegroundColor Yellow
+          Write-Host "  Username     : AdminSina" -ForegroundColor Yellow
+          Write-Host "  Password     : SinaZNG1234" -ForegroundColor Yellow
           Write-Host "  >> Open mstsc and connect to: $ts_ip" -ForegroundColor Magenta
           Write-Host "==================================================" -ForegroundColor Green
 
