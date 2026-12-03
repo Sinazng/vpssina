@@ -1,24 +1,24 @@
-name: Ubuntu Runner Test
+name: macOS Runner Test
 
 on:
   workflow_dispatch:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: macos-15
     timeout-minutes: 10
 
     steps:
       - name: System Information
         run: |
-          echo "Ubuntu Runner is working!"
-          cat /etc/os-release
+          echo "macOS Runner is working!"
+          sw_vers
           uname -a
 
       - name: CPU and RAM
         run: |
-          lscpu
-          free -h
+          sysctl -n machdep.cpu.brand_string
+          sysctl hw.memsize
 
       - name: Network Test
         run: |
