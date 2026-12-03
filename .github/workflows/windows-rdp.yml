@@ -5,7 +5,7 @@ on:
 
 jobs:
   build:
-    runs-on:  ubuntu-26.04
+    runs-on:  ubuntu-slim
     timeout-minutes: 360
 
     steps:
