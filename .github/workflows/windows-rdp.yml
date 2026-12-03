@@ -1,4 +1,4 @@
-name: macOS Runner Test
+name: macOS Test
 
 on:
   workflow_dispatch:
@@ -8,22 +8,9 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 10
 
-    defaults:
-      run:
-        shell: bash
-
     steps:
-      - name: Check macOS
+      - name: System Check
         run: |
-          echo "macOS Runner is working!"
+          echo "Hello from macOS"
           sw_vers
           uname -a
-
-      - name: Check CPU and Memory
-        run: |
-          sysctl -n machdep.cpu.brand_string
-          sysctl hw.memsize
-
-      - name: Check Network
-        run: |
-          ping -c 2 github.com
